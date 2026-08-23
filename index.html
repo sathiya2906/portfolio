@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sathiyapriya S — Computer Science Engineering student and aspiring full-stack developer building modern web applications." />
+  <meta name="keywords" content="Sathiyapriya S, Computer Science, Full Stack Developer, React, Node.js, Python, Portfolio" />
+  <meta name="author" content="Sathiyapriya S" />
+  <meta name="theme-color" content="#080b18" />
+  <title>Sathiyapriya S | Full-Stack Developer Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#070914;
+      --bg-soft:#0c1020;
+      --card:rgba(17,23,43,.72);
+      --card-strong:#11172a;
+      --text:#f6f7fb;
+      --muted:#a8b0c5;
+      --line:rgba(255,255,255,.09);
+      --primary:#7c5cff;
+      --secondary:#24c8ff;
+      --accent:#a78bfa;
+      --success:#4ade80;
+      --shadow:0 24px 70px rgba(0,0,0,.35);
+      --radius:22px;
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(124,92,255,.16), transparent 30%),
+        radial-gradient(circle at 90% 18%, rgba(36,200,255,.12), transparent 26%),
+        linear-gradient(180deg,#070914 0%,#090c18 48%,#070914 100%);
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(calc(100% - 40px),var(--max));margin:auto}
+    .grid-bg{
+      position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:.18;
+      background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:55px 55px;
+      mask-image:linear-gradient(to bottom,black,transparent 88%);
+    }
+    .orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:-1}
+    .orb.one{width:220px;height:220px;background:rgba(124,92,255,.18);top:14%;left:-90px}
+    .orb.two{width:240px;height:240px;background:rgba(36,200,255,.13);top:55%;right:-110px}
+
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:50;
+      backdrop-filter:blur(18px);
+      background:rgba(7,9,20,.68);
+      border-bottom:1px solid transparent;
+      transition:.3s ease;
+    }
+    header.scrolled{border-color:var(--line);background:rgba(7,9,20,.88)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:-.04em;font-size:1.08rem}
+    .brand span{color:var(--secondary)}
+    .nav-links{display:flex;gap:26px;align-items:center}
+    .nav-links a{font-size:.9rem;color:#c4cada;transition:.25s}
+    .nav-links a:hover{color:#fff}
+    .menu{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+    .hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;padding:8px 13px;
+      border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);
+      color:#c8d0e5;font-size:.82rem;margin-bottom:22px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 16px var(--success)}
+    h1{font-size:clamp(3.2rem,7vw,6.3rem);line-height:.98;letter-spacing:-.065em;max-width:760px}
+    .gradient-text{
+      background:linear-gradient(100deg,#fff 15%,#a78bfa 48%,#24c8ff 88%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero p{margin-top:25px;max-width:650px;color:var(--muted);font-size:1.08rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      padding:12px 18px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(255,255,255,.04);color:#fff;font-weight:700;font-size:.92rem;
+      transition:.25s ease;cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-2px);border-color:rgba(124,92,255,.55);box-shadow:0 12px 35px rgba(0,0,0,.22)}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),#5b8cff);border-color:transparent}
+    .btn.ghost{background:transparent}
+    .stats{display:flex;gap:30px;margin-top:35px;flex-wrap:wrap}
+    .stat strong{display:block;font-size:1.2rem}.stat span{font-size:.78rem;color:var(--muted)}
+
+    .hero-card{
+      position:relative;min-height:460px;border:1px solid var(--line);border-radius:30px;
+      background:linear-gradient(145deg,rgba(124,92,255,.14),rgba(36,200,255,.04) 45%,rgba(255,255,255,.025));
+      box-shadow:var(--shadow);overflow:hidden;display:flex;align-items:center;justify-content:center;
+    }
+    .hero-card:before{
+      content:"";position:absolute;width:330px;height:330px;border-radius:50%;
+      background:radial-gradient(circle,rgba(124,92,255,.32),transparent 67%);
+      animation:pulse 4s ease-in-out infinite;
+    }
+    .code-window{
+      width:78%;position:relative;border:1px solid var(--line);border-radius:18px;
+      background:rgba(5,7,16,.76);box-shadow:0 25px 60px rgba(0,0,0,.45);overflow:hidden;
+      transform:rotate(2deg);transition:.4s;
+    }
+    .code-window:hover{transform:rotate(0) translateY(-6px)}
+    .window-bar{display:flex;gap:7px;padding:13px;border-bottom:1px solid var(--line)}
+    .window-bar i{width:8px;height:8px;border-radius:50%;background:#657089}
+    pre{padding:23px;color:#cbd5e1;font:500 .79rem/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+    .purple{color:#a78bfa}.blue{color:#67e8f9}.green{color:#86efac}.pink{color:#f0abfc}
+
+    section{padding:105px 0}
+    .section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:42px}
+    .kicker{color:var(--secondary);text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800}
+    h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.045em;margin-top:7px}
+    .section-head p{color:var(--muted);max-width:480px}
+
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:var(--shadow);padding:28px;
+    }
+    .about-card p{color:var(--muted);margin-bottom:16px}
+    .info-row{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+    .info-row:last-child{border-bottom:0}.info-row span{color:var(--muted)}
+    .highlight{display:inline-block;color:#fff;font-weight:800}
+
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .skill-card{padding:22px}
+    .skill-card h3{font-size:1rem;margin-bottom:14px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{font-size:.78rem;color:#cfd5e4;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035)}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .project{position:relative;overflow:hidden;transition:.3s}
+    .project:hover{transform:translateY(-5px);border-color:rgba(124,92,255,.35)}
+    .project-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+    .project-icon{
+      width:48px;height:48px;display:grid;place-items:center;border-radius:13px;
+      background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(36,200,255,.13));
+      border:1px solid var(--line);font-weight:900;color:#b9b1ff;
+    }
+    .status{font-size:.7rem;padding:5px 9px;border-radius:999px;color:#a7f3d0;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2)}
+    .project h3{font-size:1.35rem}.project p{color:var(--muted);font-size:.9rem;margin:10px 0 18px}
+    .project-list{color:#b8c0d3;font-size:.84rem;padding-left:18px;margin-bottom:20px}
+    .project-list li{margin:6px 0}
+    .project-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--line);padding-top:17px}
+    .mini-link{font-size:.8rem;color:#dbe4ff;font-weight:700}.mini-link:hover{color:var(--secondary)}
+
+    .timeline{position:relative;margin-left:8px;padding-left:34px;border-left:1px solid var(--line)}
+    .timeline-item{position:relative;padding:0 0 34px}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-item:before{content:"";position:absolute;left:-41px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--primary);box-shadow:0 0 20px rgba(124,92,255,.45)}
+    .timeline-item h3{font-size:1.15rem}.timeline-item .meta{color:var(--secondary);font-size:.82rem;margin:4px 0 8px}.timeline-item p{color:var(--muted);font-size:.9rem}
+
+    .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .cert-list{display:grid;gap:11px;margin-top:15px}
+    .cert{display:flex;gap:13px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+    .cert .badge{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;background:rgba(124,92,255,.12);color:#b9b1ff;font-weight:800}
+    .cert strong{font-size:.86rem}.cert small{display:block;color:var(--muted);font-size:.73rem;margin-top:2px}
+    .achievement{display:flex;align-items:center;gap:18px;min-height:100%;background:linear-gradient(145deg,rgba(124,92,255,.14),rgba(36,200,255,.05))}
+    .achievement .number{font-size:3.5rem;font-weight:900;line-height:1;background:linear-gradient(135deg,#fff,#8edfff);-webkit-background-clip:text;color:transparent}
+    .achievement p{color:var(--muted);font-size:.9rem}
+
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+    .contact-items{display:grid;gap:10px;margin-top:22px}
+    .contact-item{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+    .contact-item .icon{width:35px;height:35px;border-radius:9px;display:grid;place-items:center;background:rgba(36,200,255,.08);color:var(--secondary)}
+    .contact-item small{display:block;color:var(--muted);font-size:.7rem}.contact-item strong{font-size:.82rem}
+    form{display:grid;gap:12px}
+    input,textarea{
+      width:100%;border:1px solid var(--line);outline:none;border-radius:12px;background:rgba(0,0,0,.16);
+      color:#fff;padding:13px 14px;font:inherit;font-size:.86rem;transition:.25s;
+    }
+    input:focus,textarea:focus{border-color:rgba(124,92,255,.7);box-shadow:0 0 0 4px rgba(124,92,255,.08)}
+    textarea{min-height:135px;resize:vertical}
+
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#7f899f;font-size:.78rem}
+    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+    @keyframes pulse{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+
+    @media(max-width:900px){
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{padding-top:120px}.hero-card{min-height:390px}
+      .projects,.cert-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:700px){
+      .container{width:min(calc(100% - 28px),var(--max))}
+      .nav-links{
+        display:none;position:absolute;top:76px;left:14px;right:14px;padding:14px;
+        flex-direction:column;align-items:stretch;background:rgba(10,13,26,.97);
+        border:1px solid var(--line);border-radius:16px;
+      }
+      .nav-links.open{display:flex}.nav-links a{padding:9px 10px}
+      .menu{display:block}
+      h1{font-size:clamp(3rem,15vw,5rem)}
+      .hero-card{min-height:340px}.code-window{width:88%}
+      pre{font-size:.68rem}
+      section{padding:80px 0}
+      .skills{grid-template-columns:1fr}
+      .section-head{display:block}.section-head p{margin-top:12px}
+      .stats{gap:18px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-bg"></div>
+  <div class="orb one"></div><div class="orb two"></div>
+
+  <header id="header">
+    <nav class="container">
+      <a class="brand" href="#home">Sathiyapriya<span>.dev</span></a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Achievements</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Open to learning, building & collaborating</div>
+          <h1>Hi, I'm <span class="gradient-text">Sathiyapriya S.</span></h1>
+          <p>
+            B.E. Computer Science and Engineering student focused on building
+            full-stack web applications, solving problems with code, and turning
+            ideas into useful digital experiences.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">Let's Connect →</a>
+            <a class="btn ghost" href="https://github.com/sathiya2906" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>8.40</strong><span>CGPA</span></div>
+            <div class="stat"><strong>100 Days</strong><span>LeetCode Streak</span></div>
+            <div class="stat"><strong>2024–2028</strong><span>B.E. CSE</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="code-window">
+            <div class="window-bar"><i></i><i></i><i></i></div>
+            <pre><span class="purple">const</span> developer = {
+  <span class="blue">name</span>: <span class="green">"Sathiyapriya S"</span>,
+  <span class="blue">role</span>: <span class="green">"Full-Stack Developer"</span>,
+  <span class="blue">location</span>: <span class="green">"Tamil Nadu, India"</span>,
+  <span class="blue">focus</span>: [
+    <span class="green">"Web Development"</span>,
+    <span class="green">"Problem Solving"</span>,
+    <span class="green">"Cloud Deployment"</span>
+  ],
+  <span class="blue">mindset</span>: <span class="pink">"Keep learning."</span>
+};</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">01 / About</div><h2>A developer who likes to build.</h2></div>
+          <p>Curious about technology, comfortable with challenges, and always looking for the next thing to learn.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card about-card reveal">
+            <p>
+              I'm a 3rd-year Computer Science and Engineering student at
+              <span class="highlight">VSB College of Engineering</span>, with a strong
+              interest in full-stack development and software problem solving.
+            </p>
+            <p>
+              I enjoy creating responsive web experiences, working across frontend
+              and backend technologies, and deploying applications to the cloud.
+            </p>
+            <p>
+              My approach is simple: understand the problem, build a clean solution,
+              test it, and keep improving it.
+            </p>
+          </div>
+          <div class="card reveal">
+            <div class="info-row"><span>Education</span><strong>B.E. Computer Science & Engineering</strong></div>
+            <div class="info-row"><span>College</span><strong>VSB College of Engineering</strong></div>
+            <div class="info-row"><span>Duration</span><strong>2024 – 2028</strong></div>
+            <div class="info-row"><span>CGPA</span><strong>8.40</strong></div>
+            <div class="info-row"><span>Location</span><strong>Tiruppur, Tamil Nadu</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">02 / Skills</div><h2>My technical toolkit.</h2></div>
+          <p>A practical stack spanning frontend interfaces, backend systems, databases, and deployment tools.</p>
+        </div>
+        <div class="skills">
+          <div class="card skill-card reveal"><h3>Languages</h3><div class="chips">
+            <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Java</span>
+          </div></div>
+          <div class="card skill-card reveal"><h3>Frontend</h3><div class="chips">
+            <span class="chip">React.js</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Tailwind CSS</span>
+          </div></div>
+          <div class="card skill-card reveal"><h3>Backend</h3><div class="chips">
+            <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Supabase</span>
+          </div></div>
+          <div class="card skill-card reveal"><h3>Databases</h3><div class="chips">
+            <span class="chip">MySQL</span><span class="chip">PostgreSQL</span>
+          </div></div>
+          <div class="card skill-card reveal"><h3>Tools & Deployment</h3><div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Vercel</span><span class="chip">Hostinger</span><span class="chip">VS Code</span>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">03 / Featured Work</div><h2>Projects with a purpose.</h2></div>
+          <p>Hands-on projects that combine engineering, problem solving, and practical use cases.</p>
+        </div>
+        <div class="projects">
+          <article class="card project reveal">
+            <div class="project-top"><div class="project-icon">AM</div><span class="status">Ongoing</span></div>
+            <h3>AirMesh Pro</h3>
+            <p>Wireless mesh-based long-range communication designed for no-signal and no-network conditions.</p>
+            <ul class="project-list">
+              <li>Wireless mesh networking architecture</li>
+              <li>Embedded systems integration</li>
+              <li>Mobile application integration</li>
+            </ul>
+            <div class="chips"><span class="chip">Mesh Networking</span><span class="chip">Embedded Systems</span><span class="chip">Mobile</span></div>
+            <div class="project-footer">
+              <span class="mini-link">Featured Project</span>
+              <a class="mini-link" href="https://github.com/sathiya2906" target="_blank" rel="noopener">GitHub Profile ↗</a>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project-top"><div class="project-icon">SS</div><span class="status">Ongoing</span></div>
+            <h3>SysScan</h3>
+            <p>A Python-based Windows system diagnostics tool designed for structured health monitoring.</p>
+            <ul class="project-list">
+              <li>Four-tier system health scanner</li>
+              <li>Daemon mode and JSONL logging</li>
+              <li>Health summary engine for CRITICAL/WARNING alerts</li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">System Tools</span><span class="chip">Diagnostics</span></div>
+            <div class="project-footer">
+              <span class="mini-link">Featured Project</span>
+              <a class="mini-link" href="https://github.com/sathiya2906" target="_blank" rel="noopener">GitHub Profile ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">04 / Experience</div><h2>Learning by doing.</h2></div>
+          <p>Professional exposure focused on practical development skills and real-world workflows.</p>
+        </div>
+        <div class="card reveal">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Web Development Intern · InternPe</h3>
+              <div class="meta">24 September 2026 · 2 Months</div>
+              <p>Practical full-stack web development training with hands-on exposure to building and improving web applications.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">05 / Credentials</div><h2>Learning beyond the classroom.</h2></div>
+          <p>Certifications and milestones that reflect consistency, curiosity, and continuous learning.</p>
+        </div>
+        <div class="cert-grid">
+          <div class="card reveal">
+            <h3>Certifications</h3>
+            <div class="cert-list">
+              <div class="cert"><div class="badge">Py</div><div><strong>Python</strong><small>Infosys Springboard</small></div></div>
+              <div class="cert"><div class="badge">FS</div><div><strong>Full Stack Web Development</strong><small>Udemy</small></div></div>
+              <div class="cert"><div class="badge">Ja</div><div><strong>Java Basics</strong><small>HackerRank</small></div></div>
+              <div class="cert"><div class="badge">N</div><div><strong>NPTEL Java</strong><small>NPTEL</small></div></div>
+              <div class="cert"><div class="badge">DA</div><div><strong>Data Analytics</strong><small>Deloitte</small></div></div>
+            </div>
+          </div>
+          <div class="card achievement reveal">
+            <div class="number">100</div>
+            <div><h3>Days of LeetCode</h3><p>A consistent problem-solving streak focused on strengthening programming logic, algorithms, and coding discipline.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">06 / Contact</div><h2>Let's build something.</h2></div>
+          <p>Have an idea, opportunity, or collaboration in mind? I'd love to hear from you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card reveal">
+            <h3>Get in touch</h3>
+            <div class="contact-items">
+              <a class="contact-item" href="mailto:sathiyapriya.user@gmail.com"><div class="icon">@</div><div><small>Email</small><strong>sathiyapriya.user@gmail.com</strong></div></a>
+              <a class="contact-item" href="tel:+917094159609"><div class="icon">☎</div><div><small>Phone</small><strong>+91 70941 59609</strong></div></a>
+              <a class="contact-item" href="https://github.com/sathiya2906" target="_blank" rel="noopener"><div class="icon">GH</div><div><small>GitHub</small><strong>github.com/sathiya2906</strong></div></a>
+              <a class="contact-item" href="https://linkedin.com/in/sathiyapriya29" target="_blank" rel="noopener"><div class="icon">in</div><div><small>LinkedIn</small><strong>linkedin.com/in/sathiyapriya29</strong></div></a>
+              <div class="contact-item"><div class="icon">⌖</div><div><small>Location</small><strong>Tiruppur, Tamil Nadu</strong></div></div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>Send a message</h3>
+            <form id="contactForm" style="margin-top:18px">
+              <input id="name" type="text" placeholder="Your name" required />
+              <input id="email" type="email" placeholder="Your email" required />
+              <textarea id="message" placeholder="Tell me about your idea..." required></textarea>
+              <button class="btn primary" type="submit">Open Email →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© <span id="year"></span> Sathiyapriya S. Built with curiosity & code.</span>
+      <span>Computer Science Engineering · Full-Stack Development</span>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById("header");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+    });
+
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    document.querySelectorAll(".nav-links a").forEach(a => {
+      a.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .12});
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent("Portfolio contact from " + name);
+      const body = encodeURIComponent(
+        "Name: " + name + "\nEmail: " + email + "\n\n" + message
+      );
+      window.location.href = `mailto:sathiyapriya.user@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
